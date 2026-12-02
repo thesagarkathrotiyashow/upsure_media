@@ -52,6 +52,11 @@ const nextConfig: NextConfig = {
       // a brand owner, so it points at the page that answers the same question
       // properly. See content/style/editorial-charter.md.
       ["/blog/inside-upsure-what-we-actually-do", "/services"],
+      // Retired: two posts that still read as being about AI as a subject.
+      // Each points at the service it used to support, so an old link or a
+      // search result lands on a real page rather than a 404.
+      ["/blog/what-is-geo-chatgpt-brand-mentions", "/services/seo-aeo-geo"],
+      ["/blog/ai-in-the-growth-engine-2026", "/services/ai-solutions"],
     ].map(([source, destination]) => ({
       source: source!,
       destination: destination!,

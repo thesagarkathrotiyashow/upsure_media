@@ -163,8 +163,9 @@ const posts: Post[] = readPosts().map(
       author,
     }) as Post,
 );
-// "More from the blog" on the flagship post.
-const flagship = posts.find((p) => p.slug === "ai-in-the-growth-engine-2026");
+// "More from the blog": attach a few related posts to the newest one, which is
+// what the blog leads with. posts is sorted newest-first by readPosts().
+const flagship = posts[0];
 if (flagship) flagship.related = posts.filter((p) => p !== flagship).slice(0, 3);
 
 /* Globals and pages ------------------------------------------------------------------ */

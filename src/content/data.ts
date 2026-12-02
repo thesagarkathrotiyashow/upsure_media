@@ -46,9 +46,6 @@ export const media: Record<string, string> = {
   "svc-seo": "A magnifying glass held over someone at a laptop, with an arrow rising out of it",
   "svc-ai": "Someone looking up at a lit bulb joined to them by a dotted network of nodes",
   "post-qc": "A runner at full tilt beside a red stopwatch",
-  "post-geo":
-    "A large speech bubble marked with a red spark, pointing back to the person reading it",
-  "post-1": "Someone thinking, beside drawn gears and a rising red arrow",
   "post-6": "Someone laughing inside a large hand-drawn red heart",
   "post-7": "Someone working at a desk, with red marker arrows drawing the eye in to the work",
   "services-hero":

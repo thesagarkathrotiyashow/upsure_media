@@ -47,12 +47,6 @@
     "height": 540,
     "blur": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAADwAQCdASoQAAkAA4BaJZQCdAEVz2teZoAA/vJv+1ZlNHMofRgwrBrTk2Z5qJU9fOu+pytMq1BELh4AYAA="
   },
-  "post-1": {
-    "file": "/images/demo/post-1-48a3c764.webp",
-    "width": 1344,
-    "height": 752,
-    "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADQAQCdASoQAAkAA4BaJZQAAp/XOnR00AD+yYbEgre31V6uZ/ae7s8LojpGYbdX65XHjgEGVVoLElXZvyGWyAQ2VqP6zERkXf57d0AA"
-  },
   "post-6": {
     "file": "/images/demo/post-6-04dee13d.webp",
     "width": 1344,
@@ -64,12 +58,6 @@
     "width": 1344,
     "height": 756,
     "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAABQAgCdASoQAAkAA4BaJYwCsAYrx2//IF+3MwAA/vCN1aqfh3q217JViti38a5FUDpduHCXVuSBbtu/k7IUF8bo5lW/ni3DOR/YlPSoAAA="
-  },
-  "post-geo": {
-    "file": "/images/demo/post-geo-83485abb.webp",
-    "width": 1344,
-    "height": 752,
-    "blur": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAADQAQCdASoQAAkAA4BaJZwAD4hML474AAD+yp6Ah5q4HgTUOWzWDwsqWu9UfH4QKYDKSGS/6cup5/pKekC97YyrMKiCP0eBwAA="
   },
   "post-qc": {
     "file": "/images/demo/post-qc-3b8d5c13.webp",
