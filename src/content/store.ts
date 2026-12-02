@@ -34,14 +34,18 @@ type ManifestEntry = { file: string; width: number; height: number; blur?: strin
 let seq = 0;
 const nextId = () => ++seq;
 
-/* Media ---------------------------------------------------------------------- */
+/* Media ----------------------------------------------------------------------
+ * Build a Media object for every image in the manifest, not only the ones with
+ * alt text in data.ts. A blog cover can be imported straight into the manifest
+ * and named by a post's `cover` field without ever being added here — the post
+ * carries its own `coverAlt` — so keying this off data.ts would leave those
+ * covers with no Media object and the post would render no image. Alt text from
+ * data.ts is used where it exists; a post's coverAlt overrides it anyway. */
 const media: Record<string, Media> = {};
-for (const [key, alt] of Object.entries(data.media)) {
-  const entry = (manifest as Record<string, ManifestEntry>)[key];
-  if (!entry) throw new Error(`Missing image for media key "${key}" in media-manifest.json`);
+for (const [key, entry] of Object.entries(manifest as Record<string, ManifestEntry>)) {
   media[key] = {
     id: nextId(),
-    alt,
+    alt: data.media[key] ?? "",
     url: entry.file,
     filename: entry.file.split("/").pop() ?? null,
     mimeType: "image/webp",
