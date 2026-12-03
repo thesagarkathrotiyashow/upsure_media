@@ -6,7 +6,7 @@ tags: [Quick commerce, D2C, Blinkit, Zepto, Instamart]
 publishedAt: 2026-10-02
 updatedAt: 2026-12-02
 cover: post-qc
-coverAlt: A runner at full tilt beside a red stopwatch
+coverAlt: A courier's insulated delivery bag beside a red marker route marking three city launches
 type: article
 excerpt: Get your catalogue and documents ready, apply through each seller process, then launch city by city. The order we follow with D2C brands.
 verified: false

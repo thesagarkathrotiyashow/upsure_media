@@ -55,3 +55,5 @@ next-env.d.ts
 # scripts/art/import-photos.mjs. Multi-megabyte source files; only the derived
 # WebP belongs in the repo.
 /New Images/
+
+.env

@@ -5,7 +5,7 @@ category: quick-commerce
 tags: [Quick commerce, Blinkit, Zepto, Instamart, Listings]
 publishedAt: 2026-12-02
 cover: cv-listing-that-sells
-coverAlt: A product pack photographed in black and white, beside a red marker circle framing an empty crop
+coverAlt: A quick commerce listing grid on a phone, of the kind Blinkit and Zepto show, with one product tile circled in red marker and pulled out
 type: article
 excerpt: If you are live on Blinkit and sales are flat, check the thumbnail before you blame the algorithm. A six-point audit, in the order a shopper reads it.
 verified: false

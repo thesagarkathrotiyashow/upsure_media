@@ -33,6 +33,40 @@ Three colours total. A fourth breaks it.
 - **Flat** — no perspective, no gradient, no 3-D rendering. The predecessor
   artwork was isometric 3-D rooms; this is its opposite.
 
+## Make the subject the subject
+
+The single most common failure is a cover that is on-style and about nothing.
+A runner with a stopwatch sat on a post about launching on Blinkit for two
+months: correct palette, correct treatment, no relationship to a word of the
+article.
+
+The motif must be the thing the post is actually about, photographed literally:
+
+| Post | Not this | This |
+|---|---|---|
+| What a listing needs to sell | a product pack, circled | **a phone showing a listing grid**, one tile circled and pulled out |
+| Launching city by city | a runner, a stopwatch | **a courier's delivery bag**, a route with three stops |
+| Getting out of stock | a generic shelf | **an empty shelf facing**, crossed in red |
+
+Ask one question before generating: *if a reader saw only this image, would they
+guess what the post is about?* Metaphors for speed, growth or thinking are what
+you reach for when you have not answered it.
+
+### Never fabricate a brand
+
+Posts name Blinkit, Zepto, Instamart, Amazon. The artwork does not. Never
+generate another company's logo, wordmark, app interface or packaging — an
+invented approximation is both wrong and a trademark risk for an agency that
+works with those platforms.
+
+Depict the **category** instead: a listing grid rather than Blinkit's listing
+grid, a courier bag rather than a branded one. The prompt should always end
+with "no logos, no brand marks, no readable words".
+
+The platform names belong in the **alt text**, which is what a crawler reads
+and where naming them is both accurate and useful: "a quick commerce listing
+grid of the kind Blinkit and Zepto show".
+
 ## Composition
 
 Subject to one side, annotation in the open space opposite. Keep it to **one

@@ -45,7 +45,8 @@ export const media: Record<string, string> = {
   "svc-ecommerce": "A camera with a red price tag, an arrow drawn across to a shopping trolley",
   "svc-seo": "A magnifying glass held over someone at a laptop, with an arrow rising out of it",
   "svc-ai": "Someone looking up at a lit bulb joined to them by a dotted network of nodes",
-  "post-qc": "A runner at full tilt beside a red stopwatch",
+  "post-qc":
+    "A courier's insulated delivery bag beside a red marker route marking three city launches",
   "post-6": "Someone laughing inside a large hand-drawn red heart",
   "post-7": "Someone working at a desk, with red marker arrows drawing the eye in to the work",
   "services-hero":

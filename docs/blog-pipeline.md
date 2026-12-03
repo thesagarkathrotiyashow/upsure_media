@@ -13,10 +13,12 @@ scheduled cloud routine          weekly: takes the next unpublished brief
         ├── writes content/blog/<date>-<slug>.md
         ├── reviews it against content/style/review-rubric.md
         ├── runs npm run check:posts
-        └── opens a pull request
+        ├── opens a pull request
+        ├── waits for CI
+        └── merges itself if everything is green
                 │
                 ▼
-        you merge → Vercel deploys
+        Vercel deploys. Nobody approved it.
 ```
 
 ---
@@ -108,12 +110,18 @@ This is the contract. The routine's prompt is a condensed version of it.
    rounds, until the verdict is `publish`.
 7. **Run `npm run check:posts -- <file>`** and fix anything it reports.
 8. **Mark the brief `status: done`** in the same commit.
-9. **Open a pull request** with the review summary in the description and the
-   verdict in the title. Never merge it.
+9. **Open a pull request** with the review summary and every source in the
+   description.
+10. **Merge it**, but only when every one of these holds: CI is green, the
+    review verdict was `publish`, the cover key resolves, and no platform figure
+    went in unverified. Otherwise retitle it `[needs review]`, comment saying
+    which condition failed, and leave it for a person.
 
 ## What it must never do
 
-- Merge its own pull request, or push to `main`.
+- Push to `main` directly. It merges through a pull request, so CI runs and
+  there is a commit to revert.
+- Merge when any condition in step 10 failed.
 - Set `verified: true`.
 - Write a category outside the charter's list.
 - Invent a client result, a figure, or an anecdote.
@@ -132,6 +140,32 @@ npm run check:posts                      # every post
 npm run check:posts -- content/blog/x.md # one
 npm run review:post -- content/blog/x.md # the editorial review
 ```
+
+## This pipeline publishes without review
+
+That was a deliberate choice, made after the first automated post went live
+with a blank cover that every automated check passed. The safeguards that
+remain are mechanical, and they are the only ones:
+
+- No figure publishes unless a person set `verified: true`, and the writer may
+  not set it.
+- The cover key must resolve, which is the check the blank cover taught us.
+- Platform-fact posts must carry linked sources.
+- The writer holds anything it is unsure of instead of merging.
+
+What none of them can catch is a claim that is wrong but unnumbered, or a post
+that is accurate and tonally off. Read the posts afterwards.
+
+### Rolling one back
+
+Everything merges as one squashed commit, so undoing a post is one command:
+
+```
+git revert <merge-sha> && git push
+```
+
+The post disappears from the site on the next deploy. Then set that brief back
+to `ready` in queue.yml if it should be rewritten.
 
 ## Known limits
 
