@@ -10,6 +10,11 @@ coverAlt: Someone working at a desk, with red marker arrows drawing the eye in t
 type: article
 excerpt: A growing brand's marketing team spends most of its week on work that does not grow anything. Here is how to find it and cut it.
 verified: false
+takeaways:
+  - Log two weeks of work and sort it into growth work, keeping-the-lights-on work, and work nobody needs.
+  - Kill the third pile first. It costs nothing and usually clears real space.
+  - Attack the middle pile in order: batch it, templatise it, and only then automate it.
+  - Automate the frequent, rule-based jobs where a mistake is obvious. Keep the ones needing judgement.
 ---
 
 A D2C brand with a marketing team of two or three has a particular problem.
@@ -21,6 +26,9 @@ moves a brand are not the same work, and the first kind expands to fill
 whatever space you give it.
 
 ## Run the audit
+
+This is the audit Upsure runs with brands whose team is busy and whose numbers
+are flat.
 
 For two weeks, have everyone keep a rough log. Not a timesheet. Just a line
 per task, written as they go.

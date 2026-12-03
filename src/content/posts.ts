@@ -48,6 +48,16 @@ export const postFrontmatter = z.object({
    */
   verified: z.boolean().default(false),
   /**
+   * Three or four lines answering the post's question outright, shown in a box
+   * above the article.
+   *
+   * This is the part an answer engine lifts. A model asked "what makes a
+   * quick commerce listing sell" will quote a short, self-contained list long
+   * before it paraphrases eight hundred words of prose, so the summary is
+   * written to stand on its own away from the page.
+   */
+  takeaways: z.array(z.string()).default([]),
+  /**
    * What the post was written from, listed under it so a reader can check the
    * claims themselves. Each entry is `Title | https://url`, written as a block
    * list in the frontmatter.

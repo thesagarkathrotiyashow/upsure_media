@@ -10,6 +10,11 @@ coverAlt: Someone laughing inside a large hand-drawn red heart
 type: article
 excerpt: A tolerated brand has to win every sale on price. A loved one starts ahead. The difference is built in places most founders never look.
 verified: false
+takeaways:
+  - A tolerated brand pays for every sale. A loved one starts each transaction ahead, which is the real case for brand spend.
+  - Nobody forms an attachment to a logo. They form it through small moments after the identity is designed.
+  - Write down what your brand claims to be, then walk your own buying experience and find where it behaves otherwise.
+  - Fix that contradiction before commissioning any redesign.
 ---
 
 Think about a brand you personally love. You forgive its mistakes. You mention
@@ -56,6 +61,9 @@ None of these require a rebrand. Most of them are free. All of them are
 somebody's job that nobody has been given.
 
 ## The gap between the brand and the experience
+
+This is the test Upsure runs first on any brand project, before a single
+moodboard.
 
 Here is the test worth running this week.
 

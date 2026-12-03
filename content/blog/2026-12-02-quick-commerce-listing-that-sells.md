@@ -9,6 +9,11 @@ coverAlt: A quick commerce listing grid on a phone, of the kind Blinkit and Zept
 type: article
 excerpt: If you are live on Blinkit and sales are flat, check the thumbnail before you blame the algorithm. A six-point audit, in the order a shopper reads it.
 verified: false
+takeaways:
+  - Fix the thumbnail before anything else. A shopper meets your product as a small tile, and an unreadable pack loses the sale before the listing is opened.
+  - Write the title the way people search, not the way the pack is printed.
+  - Make the variant and pack size impossible to misread, then use the second and third images to answer the doubt that stops the purchase.
+  - Take the current image specs from your own seller portal. Third-party guides go stale and a rejected upload costs listing time.
 sources:
   - Blinkit Seller Hub FAQ | https://seller.blinkit.com/faq
   - Zepto brand partner page | https://brands.zepto.co.in/zepto
@@ -20,7 +25,7 @@ They are in the order a shopper reads a listing. Each one only matters if the on
 
 ## The specs: use the portal, not a blog
 
-Every platform publishes its own image and catalogue rules inside the seller portal, and they change. Blinkit's [Seller Hub FAQ](https://seller.blinkit.com/faq) says a listing needs product details, pricing, images and a valid barcode. Zepto's [brand partner page](https://brands.zepto.co.in/zepto) asks for article images that meet its own cataloguing specifications. Instamart onboards brands through its [partner page](https://www.swiggy.com/instamart-partner).
+Every platform publishes its own image and catalogue rules inside the seller portal, and they change. Blinkit's [Seller Hub FAQ](https://seller.blinkit.com/faq) says a listing needs product details, pricing, images and a valid barcode. Zepto's [brand partner page](https://brands.zepto.co.in/zepto) asks for article images that meet its own cataloguing specifications. Instamart onboards brands through its [partner page](https://www.swiggy.com/instamart-partner). At Upsure we pull the current spec from each brand’s own portal at the start of a listing audit, rather than working from a guide that may be a year old.
 
 Download the current guidelines from your own portal before you reshoot anything. Third-party guides quote sizes and formats that may be out of date, and a rejected upload costs you days of listing time.
 

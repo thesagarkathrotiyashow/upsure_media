@@ -46,6 +46,8 @@ export async function PostView({ post }: { post: Post }) {
     publisher: { "@type": "Organization", name: "Upsure Media" },
     mainEntityOfPage: `${getSiteUrl()}/blog/${post.slug}`,
     image: isDoc(post.cover) ? post.cover?.url : undefined,
+    // The summary, repeated where a crawler looks rather than only in the markup.
+    ...((post.takeaways ?? []).length > 0 ? { abstract: (post.takeaways ?? []).join(" ") } : {}),
   };
 
   return (
@@ -54,46 +56,51 @@ export async function PostView({ post }: { post: Post }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      {/* The header, cover and body all sit on one max-w-5xl measure, so the
-          page reads as a single document rather than a narrow strip. */}
+      {/* Title left, cover right. The picture earns a third of the row and no
+          more: people come for the headline, and the old full-bleed cover
+          pushed the first paragraph below the fold. */}
       <Section grid padding="tight" className="pt-10">
-        <Container className="mx-auto flex max-w-5xl flex-col gap-6">
-          <Eyebrow>
-            <Link href="/blog" className="hover:text-teal">
-              Insights
-            </Link>
-          </Eyebrow>
-          <div className="flex flex-wrap gap-2">
-            {category && <Tag tone="teal">{category.title}</Tag>}
-            {(post.tags ?? [])
-              .filter((t) => t.tag.toLowerCase() !== category?.title.toLowerCase())
-              .map((t) => (
-                <Tag key={t.id ?? t.tag}>{t.tag}</Tag>
-              ))}
+        <Container className="mx-auto max-w-5xl">
+          <div className="grid items-center gap-8 lg:grid-cols-[1.55fr_1fr] lg:gap-14">
+            <div className="flex flex-col gap-5">
+              <Eyebrow>
+                <Link href="/blog" className="hover:text-teal">
+                  Insights
+                </Link>
+              </Eyebrow>
+              <div className="flex flex-wrap gap-2">
+                {category && <Tag tone="teal">{category.title}</Tag>}
+                {(post.tags ?? [])
+                  .filter((t) => t.tag.toLowerCase() !== category?.title.toLowerCase())
+                  .map((t) => (
+                    <Tag key={t.id ?? t.tag}>{t.tag}</Tag>
+                  ))}
+              </div>
+              <Heading as="h1" size="h1">
+                {post.title}
+              </Heading>
+              <p className="text-lead text-ink-2">{post.excerpt}</p>
+              {/* The byline carries the brand, so the name is set in the ink
+                  colour at body weight rather than greyed out with the date. */}
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1">
+                <span className="font-semibold text-ink">{author?.name ?? "Upsure Media"}</span>
+                <span className="text-muted">·</span>
+                <time className="text-small text-muted" dateTime={post.publishedAt ?? undefined}>
+                  {formatDate(post.publishedAt)}
+                </time>
+                <span className="text-muted">·</span>
+                <span className="text-small text-muted">{readingTime(bodyText)}</span>
+              </div>
+            </div>
+            <BlockImage
+              media={post.cover}
+              size="large"
+              sizes="(min-width: 1024px) 340px, 100vw"
+              aspect="aspect-[4/3]"
+              priority
+              className="rounded-xl"
+            />
           </div>
-          <Heading as="h1" size="h1">
-            {post.title}
-          </Heading>
-          <p className="text-lead text-ink-2">{post.excerpt}</p>
-          <p className="flex flex-wrap gap-x-3 text-small text-muted">
-            {author && <span className="font-medium text-ink">{author.name}</span>}
-            <span>·</span>
-            <time dateTime={post.publishedAt ?? undefined}>{formatDate(post.publishedAt)}</time>
-            <span>·</span>
-            <span>{readingTime(bodyText)}</span>
-          </p>
-        </Container>
-        {/* Narrower and shallower than the text measure above it: the cover
-            sets the subject, it is not the reason anyone opened the page. */}
-        <Container className="mx-auto mt-10 max-w-4xl">
-          <BlockImage
-            media={post.cover}
-            size="hero"
-            sizes="(min-width: 1280px) 768px, 100vw"
-            aspect="aspect-[16/7]"
-            priority
-            className="rounded-xl"
-          />
         </Container>
       </Section>
 
@@ -118,6 +125,21 @@ export async function PostView({ post }: { post: Post }) {
             </div>
           }
         >
+          {(post.takeaways ?? []).length > 0 && (
+            /* Above the article, not inside it: a reader skims it in five
+               seconds and an answer engine can lift it whole. */
+            <div className="mb-10 rounded-xl border border-line bg-paper-2 p-6 md:p-7">
+              <Eyebrow>In short</Eyebrow>
+              <ul className="mt-4 flex flex-col gap-3">
+                {(post.takeaways ?? []).map((point) => (
+                  <li key={point} className="flex gap-3 text-ink-2">
+                    <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-teal" />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <Prose data={post.content} />
         </ReadingLayout>
       </Section>

@@ -10,6 +10,11 @@ coverAlt: Someone reading answers on a phone, beside a drawn speech bubble and a
 type: article
 excerpt: Most brands treat pre-purchase questions as support. They are a conversion problem, and the fix starts with reading your own inbox.
 verified: false
+takeaways:
+  - Pre-purchase questions are a conversion problem, not a support problem.
+  - Read your last hundred customer messages and tally them. Most brands find about twenty recurring questions, and four or five carry the volume.
+  - Answer the top five on the product page itself, beside the decision they block. Almost nobody reads an FAQ page.
+  - Automate the rest only after that, when you know the bounded set a tool has to handle.
 ---
 
 Every consumer brand gets the same questions. Will this fit me. How long does
@@ -25,6 +30,8 @@ ticket. It is a reason they have not bought yet, and for every person who asks,
 a larger number wondered the same thing and closed the tab.
 
 ## Start by reading your own inbox
+
+Before buying any tool, do what Upsure does on day one with a new D2C brand.
 
 Before buying any tool, do this. Open your Instagram DMs, your WhatsApp
 Business inbox and your support email. Read the last hundred customer messages

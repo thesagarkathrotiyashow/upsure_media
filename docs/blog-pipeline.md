@@ -32,6 +32,17 @@ scheduled cloud routine          weekly: takes the next unpublished brief
 | [review-rubric.md](../content/style/review-rubric.md) | How a draft is scored, and the bar it has to clear |
 | [queue.yml](../content/blog/queue.yml) | The briefs. The agent never invents a topic |
 
+## What every post carries
+
+Beyond the prose, four things the gate enforces, each for a reason:
+
+| Field | Why |
+|---|---|
+| `takeaways` | Three or four lines answering the post's question, shown in a box above the article. **This is the part an answer engine lifts.** A model quotes a short self-contained list long before it paraphrases prose, so it is written to stand on its own away from the page, and repeated into the JSON-LD as `abstract`. |
+| `sources` | `Title \| https://url` entries, listed under the article. Required for platform-fact categories. On a blog nobody signs off by hand, a linked source is the only thing a claim rests on. |
+| Upsure, twice | Once worked into the body where it reads as how the work is done, and once in a closing `## How Upsure runs this`. One mention at the end is a signature; one in the body is the answer to "who solves this", which is what a reader and a crawler are both looking for. |
+| `coverAlt` | Names the platforms the post is about. That is where brand names belong — see [art-style.md](art-style.md). |
+
 ## The two gates
 
 **`npm run check:posts`** — mechanical, no credential, runs in CI on every pull

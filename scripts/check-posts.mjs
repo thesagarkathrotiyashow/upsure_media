@@ -183,8 +183,28 @@ for (const name of files) {
    * useful advice from nobody, which neither sells the agency nor tells a
    * crawler who solves the problem.
    */
-  if (!/Upsure/i.test(body)) {
+  const mentions = (body.match(/Upsure/gi) ?? []).length;
+  if (mentions === 0) {
     add(errors, file, "the body never mentions Upsure, so nothing says who solves this");
+  } else if (mentions < 2) {
+    add(
+      errors,
+      file,
+      "Upsure is named once, in the closing section only. Work a mention into " +
+        "the body as well, where it reads as how the work is actually done.",
+    );
+  }
+
+  /**
+   * The summary an answer engine lifts. A model asked the post's question
+   * quotes a short self-contained list long before it paraphrases the prose,
+   * so a post without one is invisible to the half of search that matters now.
+   */
+  const takeaways = (header.match(/^\s*-\s+\S/gm) ?? []).length;
+  if (!/^takeaways:/m.test(header)) {
+    add(errors, file, "no `takeaways:` list; three or four lines answering the post's question");
+  } else if (takeaways < 3) {
+    add(warnings, file, "fewer than three takeaways; the summary box reads thin");
   }
 
   const words = body.trim().split(/\s+/).length;

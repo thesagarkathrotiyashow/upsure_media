@@ -10,6 +10,11 @@ coverAlt: A courier's insulated delivery bag beside a red marker route marking t
 type: article
 excerpt: Get your catalogue and documents ready, apply through each seller process, then launch city by city. The order we follow with D2C brands.
 verified: false
+takeaways:
+  - Get the catalogue, licences and compliance documents ready in one sheet before you apply anywhere.
+  - Apply through each platform's own seller process, and expect the category team to ask why you deserve shelf space.
+  - Launch in one or two cities where you already have demand, rather than everywhere at once.
+  - Name the person who owns the account before you go live. Quick commerce is held weekly, not switched on.
 sources:
   - Blinkit Seller Hub | https://seller.blinkit.com/
   - Zepto brand partner page | https://brands.zepto.co.in/zepto
@@ -17,7 +22,7 @@ sources:
 ---
 To launch a D2C brand on Blinkit, Zepto and Instamart, get your catalogue, pricing and compliance documents ready, apply through each platform's seller process, and launch one or two cities first. Win availability and ratings there, then expand city by city. This is the order we follow from Ahmedabad with D2C brands across India.
 
-Quick commerce rewards brands that are always in stock and easy to pick in a two-second scroll. Most launches that struggle skip one of the steps below.
+Quick commerce rewards brands that are always in stock and easy to pick in a two-second scroll. Most launches that struggle skip one of the steps below. Upsure runs this sequence with D2C and FMCG brands from Ahmedabad, so the order below is the one we actually use.
 
 ## 1. Get your catalogue ready before you apply
 

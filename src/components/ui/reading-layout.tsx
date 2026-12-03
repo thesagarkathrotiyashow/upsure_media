@@ -44,9 +44,12 @@ export function ReadingLayout({
         className={cn("mx-auto flex max-w-5xl flex-col gap-10", hasRail && "lg:flex-row lg:gap-16")}
       >
         {hasRail && (
-          <div className="shrink-0 border-b border-line pb-8 lg:sticky lg:top-28 lg:w-56 lg:self-start lg:border-b-0 lg:pb-0">
-            {hasToc && <ArticleToc items={headings} />}
-            {aside && <div className={cn(hasToc && "mt-8")}>{aside}</div>}
+          /* The rail is capped to the viewport and the contents list inside it
+             scrolls. Without the cap a long list pushed the call to action off
+             the bottom of the screen, where it was never once seen. */
+          <div className="shrink-0 border-b border-line pb-8 lg:sticky lg:top-28 lg:flex lg:max-h-[calc(100dvh-9rem)] lg:w-56 lg:flex-col lg:self-start lg:border-b-0 lg:pb-0">
+            {hasToc && <ArticleToc items={headings} className="lg:min-h-0 lg:overflow-y-auto" />}
+            {aside && <div className={cn("lg:shrink-0", hasToc && "mt-8")}>{aside}</div>}
           </div>
         )}
         <div className="min-w-0 flex-1">{children}</div>

@@ -1479,6 +1479,8 @@ export interface Post {
    * Leave empty to pick by category.
    */
   related?: (number | Post)[] | null;
+  /** Three or four lines answering the post's question, shown above the body. */
+  takeaways?: string[] | null;
   /** What the post was written from, listed under it so a reader can check. */
   sources?: { title: string; url: string }[] | null;
   updatedAt?: string;
