@@ -105,3 +105,14 @@ of the selling for them.
 
 That is an unsatisfying answer if you are looking for a campaign. It is the
 honest one.
+
+## How Upsure runs this
+
+Every brand project we take on starts with that contradiction test rather than
+with a moodboard. We walk the brand's own buying experience first and write
+down every place it behaves like something other than what it claims.
+
+The identity work comes after, once there is something consistent to dress.
+Doing it the other way round is how a brand ends up with a beautiful logo and
+the same conversion rate. That sequence is the whole of our
+[brand consulting](/services/brand-consulting) approach.

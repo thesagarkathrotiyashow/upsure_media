@@ -107,3 +107,14 @@ beats a process overhaul that quietly reverts in six weeks.
 If your team is busy and the numbers are flat, that gap is usually the most
 useful thing to look at first. It is often where we start with a new
 [D2C brand](/industries/d2c) too, before touching a single campaign.
+
+## How Upsure runs this
+
+We run this audit with brands whose marketing team is busy and whose numbers
+are flat, because that gap is almost always the middle pile.
+
+What we usually end up doing is taking the keeping-the-lights-on work off the
+team entirely — the listings, the creative resizing, the weekly reporting — so
+the two or three people inside the brand spend their week on the decisions
+nobody outside it can make. That is most of what a
+[growth partner](/industries/d2c) is actually for.

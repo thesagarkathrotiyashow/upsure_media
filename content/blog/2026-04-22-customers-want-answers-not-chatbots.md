@@ -108,3 +108,14 @@ answer. The tool then does a competent job of a question nobody asked.
 If you want help going through your inbox and turning it into page changes,
 that is the kind of unglamorous work our
 [D2C growth team](/industries/d2c) does most weeks.
+
+## How Upsure runs this
+
+When we take on a D2C brand, reading the inbox is one of the first things we
+do, before touching a campaign. An afternoon with the last hundred messages
+tells us more about why the product page is not converting than a week of
+analytics will.
+
+Then we rewrite the page around what we found. That is usually a
+[branding and content](/services/branding) job rather than a tooling one, which
+is why we reach for the automation last rather than first.

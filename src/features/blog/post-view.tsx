@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CATEGORY_SERVICES } from "@/content/data";
 import type { Category, Post } from "@/content/types";
 
+import { CtaBand } from "@/components/layout/cta-band";
 import { BlockImage } from "@/components/blocks/block-image";
 import { SectionHeader } from "@/components/blocks/section-header";
 import { PostCard } from "@/components/cards/post-card";
@@ -30,7 +31,7 @@ export async function PostView({ post }: { post: Post }) {
     : (await getPosts({ limit: 3, category: category?.slug, exclude: post.id })).docs;
   const relatedSlugs = (category && CATEGORY_SERVICES[category.slug]) || [];
   const relatedServices = (await getServices()).filter((s) => relatedSlugs.includes(s.slug));
-  const { footer } = await getGlobals();
+  const { footer, settings } = await getGlobals();
   const newsletter = footer.newsletter;
   const bodyText = post.content.replace(/[#>*\-]/g, " ");
 
@@ -82,12 +83,14 @@ export async function PostView({ post }: { post: Post }) {
             <span>{readingTime(bodyText)}</span>
           </p>
         </Container>
-        <Container className="mx-auto mt-10 max-w-5xl">
+        {/* Narrower and shallower than the text measure above it: the cover
+            sets the subject, it is not the reason anyone opened the page. */}
+        <Container className="mx-auto mt-10 max-w-4xl">
           <BlockImage
             media={post.cover}
             size="hero"
-            sizes="(min-width: 1280px) 1024px, 100vw"
-            aspect="aspect-[16/8]"
+            sizes="(min-width: 1280px) 768px, 100vw"
+            aspect="aspect-[16/7]"
             priority
             className="rounded-xl"
           />
@@ -95,10 +98,82 @@ export async function PostView({ post }: { post: Post }) {
       </Section>
 
       <Section tone="white" padding="tight">
-        <ReadingLayout source={post.content}>
+        <ReadingLayout
+          source={post.content}
+          aside={
+            <div className="rounded-lg border border-line bg-paper-2 p-5">
+              <p className="font-semibold text-ink">Got a brand to grow?</p>
+              <p className="mt-1.5 text-small text-ink-2">
+                Tell us where you are stuck. We will come back with a plan.
+              </p>
+              <Button
+                href="/start-a-project"
+                variant="solid"
+                tone="teal"
+                className="mt-4 w-full"
+                withArrow
+              >
+                Start a project
+              </Button>
+            </div>
+          }
+        >
           <Prose data={post.content} />
         </ReadingLayout>
       </Section>
+
+      {/* Sources, then who wrote this, then the ask. On a blog nobody signs off
+          by hand, the sources are what a claim rests on, so they are a block of
+          their own rather than links buried in a paragraph. */}
+      {(post.sources ?? []).length > 0 && (
+        <Section tone="white" padding="tight">
+          <Container className="mx-auto max-w-5xl">
+            <div className="lg:ml-72">
+              <h2 className="text-h3 font-semibold">Sources</h2>
+              <ol className="mt-4 flex flex-col gap-2.5">
+                {(post.sources ?? []).map((source, i) => (
+                  <li key={source.url} className="flex gap-3 text-small">
+                    <span className="shrink-0 text-muted tabular-nums">{i + 1}.</span>
+                    <a
+                      href={source.url}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="text-ink-2 underline decoration-line underline-offset-4 hover:text-teal hover:decoration-teal"
+                    >
+                      {source.title}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </Container>
+        </Section>
+      )}
+
+      <Section tone="white" padding="tight">
+        <Container className="mx-auto max-w-5xl">
+          <div className="rounded-xl border border-line bg-paper-2 p-6 md:p-8 lg:ml-72">
+            <Eyebrow>About {settings.name}</Eyebrow>
+            {/* Read from globals so this and the footer cannot drift apart. */}
+            <p className="mt-3 text-ink-2">{footer.description}</p>
+            <p className="mt-3 text-small text-muted">
+              {settings.tagline}. Based in {settings.city}.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-x-7 gap-y-2">
+              <TextLink href="/services" tone="teal" arrowWidth={30}>
+                What we do
+              </TextLink>
+              <TextLink href="/about" tone="teal" arrowWidth={30}>
+                About the team
+              </TextLink>
+            </div>
+          </div>
+        </Container>
+      </Section>
+
+      {/* The site band, moved up from below the related posts: it belongs where
+          the reader has just finished, not after three more cards. */}
+      <CtaBand />
 
       {relatedServices.length > 0 && (
         <Section tone="paper" padding="tight">
@@ -134,17 +209,17 @@ export async function PostView({ post }: { post: Post }) {
 
       {related.length > 0 && (
         <Section>
-          <Container className="flex flex-col gap-12">
+          <Container className="flex flex-col gap-8">
             <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
               <SectionHeader eyebrow="More insights" heading="Keep reading" />
               <Button href="/blog" variant="ghost" withArrow>
                 All insights
               </Button>
             </div>
-            <ul className="grid gap-5 md:grid-cols-3">
+            <ul className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
               {related.slice(0, 3).map((p) => (
                 <li key={p.id}>
-                  <PostCard post={p} />
+                  <PostCard post={p} compact />
                 </li>
               ))}
             </ul>

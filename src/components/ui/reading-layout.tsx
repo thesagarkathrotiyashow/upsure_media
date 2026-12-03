@@ -20,26 +20,34 @@ import { proseHeadings } from "@/lib/text";
 export function ReadingLayout({
   source,
   children,
+  aside,
   className,
 }: {
   /** The same light-Markdown string the body is rendered from. */
   source: string | null | undefined;
   children: ReactNode;
+  /**
+   * Sits under the contents list, in the column that follows the reader. A
+   * blog post puts its call to action here, so the offer is in view from the
+   * first paragraph without interrupting the text.
+   */
+  aside?: ReactNode;
   className?: string;
 }) {
   const headings = proseHeadings(source);
   const hasToc = headings.length >= 2;
+  const hasRail = hasToc || Boolean(aside);
 
   return (
     <Container className={className}>
       <div
-        className={cn("mx-auto flex max-w-5xl flex-col gap-10", hasToc && "lg:flex-row lg:gap-16")}
+        className={cn("mx-auto flex max-w-5xl flex-col gap-10", hasRail && "lg:flex-row lg:gap-16")}
       >
-        {hasToc && (
-          <ArticleToc
-            items={headings}
-            className="shrink-0 border-b border-line pb-8 lg:sticky lg:top-28 lg:w-56 lg:self-start lg:border-b-0 lg:pb-0"
-          />
+        {hasRail && (
+          <div className="shrink-0 border-b border-line pb-8 lg:sticky lg:top-28 lg:w-56 lg:self-start lg:border-b-0 lg:pb-0">
+            {hasToc && <ArticleToc items={headings} />}
+            {aside && <div className={cn(hasToc && "mt-8")}>{aside}</div>}
+          </div>
         )}
         <div className="min-w-0 flex-1">{children}</div>
       </div>

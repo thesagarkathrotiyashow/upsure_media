@@ -1479,6 +1479,8 @@ export interface Post {
    * Leave empty to pick by category.
    */
   related?: (number | Post)[] | null;
+  /** What the post was written from, listed under it so a reader can check. */
+  sources?: { title: string; url: string }[] | null;
   updatedAt?: string;
   createdAt?: string;
   _status?: ("draft" | "published") | null;

@@ -9,6 +9,10 @@ coverAlt: A product pack photographed in black and white, beside a red marker ci
 type: article
 excerpt: If you are live on Blinkit and sales are flat, check the thumbnail before you blame the algorithm. A six-point audit, in the order a shopper reads it.
 verified: false
+sources:
+  - Blinkit Seller Hub FAQ | https://seller.blinkit.com/faq
+  - Zepto brand partner page | https://brands.zepto.co.in/zepto
+  - Swiggy Instamart partner page | https://www.swiggy.com/instamart-partner
 ---
 If you are approved on Blinkit and sales are flat, start with the thumbnail, not the algorithm. A shopper meets your product as a small tile in a grid of rivals. If they cannot read what it is and what size it is at that scale, nothing else on the listing gets a chance. Fix that first, then work down the six checks below.
 
@@ -67,3 +71,15 @@ Take your five best-selling products on one platform. Screenshot each one in the
 You will usually find the same failure repeated across the range, because the same photographer and the same template made them all. Fix the thumbnails first, upload them through the portal, and leave everything else alone long enough to see whether that change on its own moved anything. Then work down the list.
 
 If the problem turns out to be the pack rather than the photo, or you would rather a team ran listings, images and city launches together, our [e-commerce and quick commerce service](/services/ecommerce-quick-commerce) does that work for [D2C brands](/industries/d2c) on Blinkit, Zepto and Instamart.
+
+## How Upsure runs this
+
+We audit listings in this order for the D2C and FMCG brands we work with,
+because it is the order a shopper meets them in. The thumbnail first, then the
+title, then the doubt the second image has to answer.
+
+Most of what we change in the first month is not clever. It is a pack shot
+recropped so the variant is legible at thumbnail size, and a title rewritten in
+the words people actually type. That is the unglamorous half of
+[e-commerce and quick commerce](/services/ecommerce-quick-commerce), and it is
+usually where the sales are hiding.

@@ -47,6 +47,28 @@ export const postFrontmatter = z.object({
    * scripts/check-posts.mjs).
    */
   verified: z.boolean().default(false),
+  /**
+   * What the post was written from, listed under it so a reader can check the
+   * claims themselves. Each entry is `Title | https://url`, written as a block
+   * list in the frontmatter.
+   *
+   * This matters more than it looks on an unattended blog: the writer cannot
+   * mark its own figures as checked, so the sources are how a claim earns
+   * trust. A post about platform mechanics with no sources is a post written
+   * from memory.
+   */
+  sources: z
+    .array(z.string())
+    .default([])
+    .transform((entries) =>
+      entries
+        .map((entry) => {
+          const at = entry.indexOf("|");
+          if (at === -1) return { title: entry.trim(), url: "" };
+          return { title: entry.slice(0, at).trim(), url: entry.slice(at + 1).trim() };
+        })
+        .filter((s) => s.title && s.url),
+    ),
 });
 
 export type PostFrontmatter = z.infer<typeof postFrontmatter>;
@@ -82,11 +104,27 @@ export function parsePost(source: string, file: string): PostFile {
   const [, header, body] = match;
 
   const fields: Record<string, unknown> = {};
+  // A key with nothing after the colon opens a block list, which the `- item`
+  // lines under it fill. That is how `sources:` is written.
+  let listKey: string | null = null;
   for (const line of header!.split(/\r?\n/)) {
     if (!line.trim() || line.trimStart().startsWith("#")) continue;
+    const trimmed = line.trim();
+    if (listKey && trimmed.startsWith("- ")) {
+      (fields[listKey] as string[]).push(String(parseValue(trimmed.slice(2))));
+      continue;
+    }
     const at = line.indexOf(":");
     if (at === -1) throw new Error(`${file}: cannot read frontmatter line "${line}"`);
-    fields[line.slice(0, at).trim()] = parseValue(line.slice(at + 1));
+    const key = line.slice(0, at).trim();
+    const raw = line.slice(at + 1).trim();
+    if (!raw) {
+      fields[key] = [];
+      listKey = key;
+      continue;
+    }
+    fields[key] = parseValue(raw);
+    listKey = null;
   }
 
   const parsed = postFrontmatter.safeParse(fields);

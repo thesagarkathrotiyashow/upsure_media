@@ -130,8 +130,9 @@ export async function resolveRoute(segments: string[]): Promise<RouteResult> {
     return {
       node: (
         <>
+          {/* PostView renders the CTA band itself, right after the article,
+              rather than below the related posts. */}
           <PostView post={post} />
-          <CtaBand />
         </>
       ),
       metadata: buildMetadata({

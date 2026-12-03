@@ -10,6 +10,10 @@ coverAlt: A runner at full tilt beside a red stopwatch
 type: article
 excerpt: Get your catalogue and documents ready, apply through each seller process, then launch city by city. The order we follow with D2C brands.
 verified: false
+sources:
+  - Blinkit Seller Hub | https://seller.blinkit.com/
+  - Zepto brand partner page | https://brands.zepto.co.in/zepto
+  - Swiggy Instamart partner page | https://www.swiggy.com/instamart-partner
 ---
 To launch a D2C brand on Blinkit, Zepto and Instamart, get your catalogue, pricing and compliance documents ready, apply through each platform's seller process, and launch one or two cities first. Win availability and ratings there, then expand city by city. This is the order we follow from Ahmedabad with D2C brands across India.
 
@@ -88,3 +92,14 @@ selling. Brands that do not spend it filling in forms.
 If you want a team to handle onboarding, listings, thumbnail creatives, ads and city launches in one plan, [our e-commerce and quick commerce service](/services/ecommerce-quick-commerce)
 covers all of it, and the same team runs it for
 [D2C brands](/industries/d2c) every week.
+
+## How Upsure runs this
+
+We take D2C brands through this sequence from Ahmedabad, and the part clients
+underestimate is step seven. Quick commerce is not a channel you switch on; it
+is an account somebody has to hold every week.
+
+So we own the boring half: the catalogue sheet, the seller applications, the
+thumbnail creative, the city plan and the availability tracking. The brand
+keeps making the product. That is what our
+[e-commerce and quick commerce team](/services/ecommerce-quick-commerce) is for.

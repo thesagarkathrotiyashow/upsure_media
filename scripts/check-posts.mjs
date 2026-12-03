@@ -8,15 +8,28 @@
  * a post cannot publish a figure nobody has checked.
  *
  * Exit code 1 on any error. Warnings do not fail the build.
+ *
+ * Nothing here needs a credential, which is why it is the gate that runs in CI
+ * and the one the unattended writer cannot talk its way past.
  */
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
 const DIR = path.join(process.cwd(), "content/blog");
+const MANIFEST = path.join(process.cwd(), "src/content/media-manifest.json");
 const MIN_WORDS = 700;
 const MAX_TITLE = 60;
 const MAX_EXCERPT = 155;
 const MIN_INTERNAL_LINKS = 2;
+
+/**
+ * Categories whose posts make claims a platform can change under us. Posts
+ * argued from reasoning rather than from a platform's rules (d2c-ops, brand)
+ * are not listed: a source requirement there would only invite decoration.
+ */
+const SOURCED_CATEGORIES = new Set(["quick-commerce", "marketplaces", "ai-search"]);
+
+const manifest = JSON.parse(readFileSync(MANIFEST, "utf8"));
 
 /**
  * Claims a reader would take as fact and a client could challenge: money,
@@ -126,6 +139,52 @@ for (const name of files) {
   }
   if (excerpt.length > MAX_EXCERPT) {
     add(errors, file, `excerpt is ${excerpt.length} chars, over ${MAX_EXCERPT}`);
+  }
+
+  /**
+   * The cover must be a real image. The first post the scheduled writer
+   * published went live with a blank space where its cover should have been:
+   * it named a key that existed in the queue but not in the manifest, and
+   * every other check — lint, typecheck, build, this file — passed anyway.
+   * Nothing automated can see a missing picture, so check the key resolves.
+   */
+  const cover = field("cover");
+  if (!cover) {
+    add(errors, file, "no `cover` field");
+  } else if (!manifest[cover]) {
+    add(
+      errors,
+      file,
+      `cover "${cover}" is not in src/content/media-manifest.json, so the post ` +
+        `would render with no image. Import the artwork first ` +
+        `(node scripts/art/import-photos.mjs <key> <file.png> --bucket insight).`,
+    );
+  }
+
+  /**
+   * Posts about platform mechanics have to show their working. Fees, listing
+   * rules and onboarding steps change, and the writer may not certify its own
+   * figures, so a linked source is the only thing a reader can check.
+   */
+  const hasSources = /^sources:/m.test(header) && /^\s*-\s+.+\|\s*https?:/m.test(header);
+  if (SOURCED_CATEGORIES.has(category) && !hasSources) {
+    add(
+      errors,
+      file,
+      `category "${category}" covers platform mechanics, so the post needs a ` +
+        "`sources:` list of `Title | https://url` entries.",
+    );
+  } else if (!hasSources) {
+    add(warnings, file, "no `sources:` list; add one if any claim came from somewhere");
+  }
+
+  /**
+   * Say who is writing and what they do about it. Without this a post is
+   * useful advice from nobody, which neither sells the agency nor tells a
+   * crawler who solves the problem.
+   */
+  if (!/Upsure/i.test(body)) {
+    add(errors, file, "the body never mentions Upsure, so nothing says who solves this");
   }
 
   const words = body.trim().split(/\s+/).length;

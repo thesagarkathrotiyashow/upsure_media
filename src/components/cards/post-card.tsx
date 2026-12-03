@@ -11,16 +11,20 @@ import { formatDate } from "@/lib/text";
 
 /**
  * Image tile with a date stamp. `featured` gives the tall editorial version
- * used for the newest post on the blog index.
+ * used for the newest post on the blog index; `compact` the smaller one used
+ * for "keep reading" under an article, where the cards are a footnote to the
+ * post rather than the thing being read.
  */
 export function PostCard({
   post,
   featured = false,
+  compact = false,
   priority = false,
   className,
 }: {
   post: Post;
   featured?: boolean;
+  compact?: boolean;
   priority?: boolean;
   className?: string;
 }) {
@@ -39,7 +43,11 @@ export function PostCard({
       <div
         className={cn(
           "relative overflow-hidden bg-paper-2",
-          featured ? "aspect-[4/3] md:aspect-auto md:min-h-[26rem]" : "aspect-[16/10]",
+          featured
+            ? "aspect-[4/3] md:aspect-auto md:min-h-[26rem]"
+            : compact
+              ? "aspect-[16/9]"
+              : "aspect-[16/10]",
         )}
       >
         {img && (
@@ -58,11 +66,16 @@ export function PostCard({
             className="zoom-slow object-cover"
           />
         )}
-        <span className="absolute top-4 left-4 rounded-pill bg-paper/90 px-3 py-1.5 text-small font-medium text-ink shadow-chip backdrop-blur">
+        <span
+          className={cn(
+            "absolute top-4 left-4 rounded-pill bg-paper/90 font-medium text-ink shadow-chip backdrop-blur",
+            compact ? "px-2.5 py-1 text-xs" : "px-3 py-1.5 text-small",
+          )}
+        >
           {formatDate(post.publishedAt)}
         </span>
       </div>
-      <div className="flex flex-1 flex-col gap-3 p-6 md:p-7">
+      <div className={cn("flex flex-1 flex-col", compact ? "gap-2 p-5" : "gap-3 p-6 md:p-7")}>
         <div className="flex flex-wrap items-center gap-2 text-small">
           {category && (
             <span className="rounded-pill bg-teal-soft px-3 py-1 font-medium text-teal">
@@ -73,8 +86,14 @@ export function PostCard({
             <span className="rounded-pill bg-sun px-3 py-1 font-medium text-ink">Latest</span>
           )}
         </div>
-        <h3 className={cn("font-semibold", featured ? "text-h2" : "text-h3")}>{post.title}</h3>
-        <p className="flex-1 text-ink-2">{post.excerpt}</p>
+        <h3
+          className={cn("font-semibold", featured ? "text-h2" : compact ? "text-body" : "text-h3")}
+        >
+          {post.title}
+        </h3>
+        <p className={cn("flex-1 text-ink-2", compact && "line-clamp-2 text-small")}>
+          {post.excerpt}
+        </p>
         <div className="flex items-center justify-between gap-4 pt-2">
           {author && <span className="text-small text-muted">{author.name}</span>}
           <span className="inline-flex items-center gap-2 font-medium text-teal">
