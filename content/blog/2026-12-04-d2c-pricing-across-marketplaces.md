@@ -14,6 +14,11 @@ takeaways:
   - Build each marketplace's price up from that platform's own fee structure, not from a competitor's price. Amazon charges a referral fee, a closing fee and, depending on how you ship, shipping or weight handling fees; Flipkart charges commission, a fixed fee, a collection fee and shipping.
   - Take the current rates from the rate card inside your own seller account. Amazon and Flipkart both change fees, and both say the rate card in the account is the reliable version.
   - Write the ladder down as a sheet with one row per platform and a named owner, so a discount on one marketplace is a decision rather than a reflex.
+faqs:
+  - Should I charge the same price on Amazon, Flipkart and my own site? | Usually not. Each platform takes a different cut, so an identical price means a different margin on each one. Set one floor from your costs and build each platform's price up from that platform's own fees.
+  - What is a price floor? | The lowest price at which a sale still covers product cost, packing, returns and the ad spend it takes to win the order. No marketplace price goes below it, whatever a competitor is doing.
+  - Where do I find the current marketplace fees? | The rate card inside your own seller account. Amazon and Flipkart both publish fee pages and both change them, and both say the rate card in the account is the reliable version.
+  - Should I match a competitor who drops their price? | Only as a decision, not a reflex. If matching takes you under your floor you are buying the order at a loss. Write the ladder down with a named owner so each change is deliberate.
 sources:
   - Amazon.in fees and pricing | https://sell.amazon.in/fees-and-pricing
   - Amazon.in beginner's guide to selling | https://sell.amazon.in/beginners-guide
