@@ -55,7 +55,7 @@ briefs:
       the listing actually has to do, in the order it has to do it.
 
   - slug: d2c-pricing-across-marketplaces
-    status: ready
+    status: done
     title: How to price the same product across five marketplaces
     reader: D2C founder selling on their own site plus two or more marketplaces
     monday: Set a price floor and a platform-by-platform ladder instead of matching ad hoc
