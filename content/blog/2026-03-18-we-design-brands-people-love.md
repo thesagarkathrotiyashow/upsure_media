@@ -10,6 +10,11 @@ coverAlt: Someone laughing inside a large hand-drawn red heart
 type: article
 excerpt: A tolerated brand has to win every sale on price. A loved one starts ahead. The difference is built in places most founders never look.
 verified: false
+faqs:
+  - Is spending on brand worth it for a D2C business? | It is what stops performance marketing getting more expensive every year. A tolerated brand pays in discount or media for every single sale; a loved one has customers who return without being bought back.
+  - Will a rebrand fix my conversion rate? | Rarely on its own. If your experience contradicts what your brand claims, a better logo makes the contradiction better looking. Find the contradiction and fix that first.
+  - How do I find what is wrong with my brand? | Write what your brand claims to be in one sentence, then go through your own buying experience as a stranger — order, read the email, open the box, ask a question on Instagram. At each step ask whether this behaves like a brand that claims that.
+  - How long does brand work take to show up? | Longer than a campaign, and it does not appear in a weekly report. The brands that get loved are usually the ones whose founders kept fixing small contradictions for a couple of years.
 takeaways:
   - A tolerated brand pays for every sale. A loved one starts each transaction ahead, which is the real case for brand spend.
   - Nobody forms an attachment to a logo. They form it through small moments after the identity is designed.

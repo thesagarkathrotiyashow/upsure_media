@@ -15,6 +15,11 @@ takeaways:
   - Apply through each platform's own seller process, and expect the category team to ask why you deserve shelf space.
   - Launch in one or two cities where you already have demand, rather than everywhere at once.
   - Name the person who owns the account before you go live. Quick commerce is held weekly, not switched on.
+faqs:
+  - How do I start selling on Blinkit, Zepto or Instamart? | Get your catalogue, pricing and compliance documents ready in one sheet, then apply through each platform's own seller process. Some categories onboard through approved distributors rather than directly.
+  - How many cities should I launch in? | One or two to begin with, chosen where you already have demand from your website, marketplaces or offline distribution. Spreading stock thin across many cities means availability drops everywhere and ratings build nowhere.
+  - What documents do I need? | Product names, pack sizes, MRP, barcodes, shelf life and clear images, plus GST details. Food brands also need the right food safety licences. Prepare it once and reuse it across all three platforms.
+  - Who should manage the account after launch? | Somebody named, before you go live. Quick commerce needs weekly attention for availability, pricing and listing rejections. If it defaults to the founder it gets dropped by week three.
 sources:
   - Blinkit Seller Hub | https://seller.blinkit.com/
   - Zepto brand partner page | https://brands.zepto.co.in/zepto

@@ -58,6 +58,26 @@ export const postFrontmatter = z.object({
    */
   takeaways: z.array(z.string()).default([]),
   /**
+   * The follow-up questions a reader asks after the post answers the first
+   * one, each written as `Question | Answer`.
+   *
+   * Rendered as an accordion and emitted as FAQPage structured data. This is
+   * the shape an answer engine reads most readily: a question it was asked,
+   * next to an answer short enough to quote whole.
+   */
+  faqs: z
+    .array(z.string())
+    .default([])
+    .transform((entries) =>
+      entries
+        .map((entry) => {
+          const at = entry.indexOf("|");
+          if (at === -1) return { question: entry.trim(), answer: "" };
+          return { question: entry.slice(0, at).trim(), answer: entry.slice(at + 1).trim() };
+        })
+        .filter((f) => f.question && f.answer),
+    ),
+  /**
    * What the post was written from, listed under it so a reader can check the
    * claims themselves. Each entry is `Title | https://url`, written as a block
    * list in the frontmatter.

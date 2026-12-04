@@ -207,6 +207,18 @@ for (const name of files) {
     add(warnings, file, "fewer than three takeaways; the summary box reads thin");
   }
 
+  /**
+   * The follow-up questions, as FAQPage data. Together with takeaways this is
+   * most of what an answer engine can quote: a question it was asked, beside a
+   * short answer. A post without them is readable and close to invisible.
+   */
+  const faqCount = (header.match(/^\s*-\s+.+\|/gm) ?? []).length;
+  if (!/^faqs:/m.test(header)) {
+    add(errors, file, "no `faqs:` list; three or four `Question | Answer` entries");
+  } else if (faqCount < 3) {
+    add(warnings, file, "fewer than three entries carrying a `|`; check the faqs list");
+  }
+
   const words = body.trim().split(/\s+/).length;
   if (words < MIN_WORDS) add(errors, file, `${words} words, under the ${MIN_WORDS} minimum`);
 

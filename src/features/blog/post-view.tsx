@@ -1,9 +1,11 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { CATEGORY_SERVICES } from "@/content/data";
 import type { Category, Post } from "@/content/types";
 
 import { CtaBand } from "@/components/layout/cta-band";
+import { Accordion } from "@/components/ui/accordion";
 import { BlockImage } from "@/components/blocks/block-image";
 import { SectionHeader } from "@/components/blocks/section-header";
 import { PostCard } from "@/components/cards/post-card";
@@ -18,6 +20,7 @@ import { Tag } from "@/components/ui/tag";
 import { TextLink } from "@/components/ui/text-link";
 import { NewsletterForm } from "@/features/newsletter/newsletter-form";
 import { getGlobals, getPosts, getServices } from "@/lib/queries";
+import { markSvg, svgDataUri } from "@/lib/brand-mark";
 import { getSiteUrl } from "@/lib/site";
 import { formatDate, readingTime } from "@/lib/text";
 import { isDoc } from "@/lib/relations";
@@ -56,6 +59,22 @@ export async function PostView({ post }: { post: Post }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      {(post.faqs ?? []).length > 0 && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: (post.faqs ?? []).map((f) => ({
+                "@type": "Question",
+                name: f.question,
+                acceptedAnswer: { "@type": "Answer", text: f.answer },
+              })),
+            }),
+          }}
+        />
+      )}
       {/* Title left, cover right. The picture earns a third of the row and no
           more: people come for the headline, and the old full-bleed cover
           pushed the first paragraph below the fold. */}
@@ -144,6 +163,31 @@ export async function PostView({ post }: { post: Post }) {
         </ReadingLayout>
       </Section>
 
+      {/* The questions a reader asks once the post has answered the first one.
+          Also emitted as FAQPage data below, which is the shape an answer
+          engine reads most readily: a question it was asked, beside an answer
+          short enough to quote whole. */}
+      {(post.faqs ?? []).length > 0 && (
+        <Section tone="white" padding="tight">
+          <Container className="mx-auto max-w-5xl">
+            <div className="lg:ml-72">
+              <h2 className="text-h3 font-semibold">Questions people ask</h2>
+              <div className="mt-5">
+                <Accordion
+                  name={`post-faq-${post.slug}`}
+                  tone="ink"
+                  items={(post.faqs ?? []).map((f, i) => ({
+                    id: `faq-${i}`,
+                    title: f.question,
+                    content: <p>{f.answer}</p>,
+                  }))}
+                />
+              </div>
+            </div>
+          </Container>
+        </Section>
+      )}
+
       {/* Sources, then who wrote this, then the ask. On a blog nobody signs off
           by hand, the sources are what a claim rests on, so they are a block of
           their own rather than links buried in a paragraph. */}
@@ -174,20 +218,36 @@ export async function PostView({ post }: { post: Post }) {
 
       <Section tone="white" padding="tight">
         <Container className="mx-auto max-w-5xl">
-          <div className="rounded-xl border border-line bg-paper-2 p-6 md:p-8 lg:ml-72">
-            <Eyebrow>About {settings.name}</Eyebrow>
-            {/* Read from globals so this and the footer cannot drift apart. */}
-            <p className="mt-3 text-ink-2">{footer.description}</p>
-            <p className="mt-3 text-small text-muted">
-              {settings.tagline}. Based in {settings.city}.
-            </p>
-            <div className="mt-5 flex flex-wrap gap-x-7 gap-y-2">
-              <TextLink href="/services" tone="teal" arrowWidth={30}>
-                What we do
-              </TextLink>
-              <TextLink href="/about" tone="teal" arrowWidth={30}>
-                About the team
-              </TextLink>
+          {/* A byline card for the author, which on this site is the agency
+              rather than a person: nobody is named anywhere on it by choice. */}
+          <div className="flex gap-5 rounded-xl border border-line bg-paper-2 p-6 md:p-7 lg:ml-72">
+            <span
+              aria-hidden
+              className="hidden size-12 shrink-0 items-center justify-center rounded-full bg-teal-ink sm:flex"
+            >
+              <Image
+                src={svgDataUri(markSvg("#f1eee6"))}
+                alt=""
+                width={24}
+                height={24}
+                className="size-6"
+              />
+            </span>
+            <div>
+              <p className="font-semibold text-ink">{settings.name}</p>
+              <p className="text-small text-muted">
+                {settings.tagline} · {settings.city}
+              </p>
+              {/* Read from globals so this and the footer cannot drift apart. */}
+              <p className="mt-3 text-ink-2">{footer.description}</p>
+              <div className="mt-4 flex flex-wrap gap-x-7 gap-y-2">
+                <TextLink href="/services" tone="teal" arrowWidth={30}>
+                  What we do
+                </TextLink>
+                <TextLink href="/about" tone="teal" arrowWidth={30}>
+                  About the team
+                </TextLink>
+              </div>
             </div>
           </div>
         </Container>

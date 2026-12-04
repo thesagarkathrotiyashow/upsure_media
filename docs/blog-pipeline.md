@@ -39,6 +39,7 @@ Beyond the prose, four things the gate enforces, each for a reason:
 | Field | Why |
 |---|---|
 | `takeaways` | Three or four lines answering the post's question, shown in a box above the article. **This is the part an answer engine lifts.** A model quotes a short self-contained list long before it paraphrases prose, so it is written to stand on its own away from the page, and repeated into the JSON-LD as `abstract`. |
+| `faqs` | Three or four `Question \| Answer` entries, shown as an accordion and emitted as **FAQPage** structured data. Together with `takeaways` this is most of what an answer engine can quote: a question it was asked, beside an answer short enough to lift whole. Write the questions as a customer would type them, not as headings. |
 | `sources` | `Title \| https://url` entries, listed under the article. Required for platform-fact categories. On a blog nobody signs off by hand, a linked source is the only thing a claim rests on. |
 | Upsure, twice | Once worked into the body where it reads as how the work is done, and once in a closing `## How Upsure runs this`. One mention at the end is a signature; one in the body is the answer to "who solves this", which is what a reader and a crawler are both looking for. |
 | `coverAlt` | Names the platforms the post is about. That is where brand names belong — see [art-style.md](art-style.md). |

@@ -14,6 +14,11 @@ takeaways:
   - Write the title the way people search, not the way the pack is printed.
   - Make the variant and pack size impossible to misread, then use the second and third images to answer the doubt that stops the purchase.
   - Take the current image specs from your own seller portal. Third-party guides go stale and a rejected upload costs listing time.
+faqs:
+  - Why is my product live on Blinkit but not selling? | Almost always the thumbnail. A shopper meets your pack as a small tile among rivals, and if the product and pack size are not legible at that scale the listing never gets opened. Fix the image before changing price or spend.
+  - What image size does Blinkit need? | Take the current specification from your own seller portal rather than any blog, including this one. Each platform publishes its own rules inside the portal and changes them, and a rejected upload costs you listing time.
+  - Should I run platform ads to fix a slow listing? | Not first. Ads applied to a listing that converts badly buy traffic for a product people still will not pick. Fix the thumbnail, title and pack clarity, then buy attention.
+  - Do the same checks work on Zepto and Instamart? | Yes. The running order is the same because the shopper's behaviour is the same: a small tile, a fast scroll, a decision made before the listing opens.
 sources:
   - Blinkit Seller Hub FAQ | https://seller.blinkit.com/faq
   - Zepto brand partner page | https://brands.zepto.co.in/zepto

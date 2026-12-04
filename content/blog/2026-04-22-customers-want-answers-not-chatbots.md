@@ -10,6 +10,11 @@ coverAlt: Someone reading answers on a phone, beside a drawn speech bubble and a
 type: article
 excerpt: Most brands treat pre-purchase questions as support. They are a conversion problem, and the fix starts with reading your own inbox.
 verified: false
+faqs:
+  - Do I need a chatbot on my D2C store? | Probably not first. Find the twenty questions customers actually ask, answer the top five on the product page itself, and only then automate the remainder, where you are automating a known set rather than hoping.
+  - Where should answers to common questions go? | Beside the decision they block, on the product page. The sizing answer goes next to the size selector, the delivery answer near the price, the returns answer beside the buy button. Almost nobody reads an FAQ page.
+  - How do I find out what customers are asking? | Read the last hundred messages across your Instagram DMs, WhatsApp Business inbox and support email, and tally them. It takes an afternoon and it is the most useful research most brands run all quarter.
+  - What should I measure if I do automate? | Whether the question still gets asked, not how many conversations you deflected. If the sizing question drops out of your DMs after you rewrote the page, the page is working.
 takeaways:
   - Pre-purchase questions are a conversion problem, not a support problem.
   - Read your last hundred customer messages and tally them. Most brands find about twenty recurring questions, and four or five carry the volume.

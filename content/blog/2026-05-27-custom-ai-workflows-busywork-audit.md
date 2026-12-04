@@ -10,6 +10,11 @@ coverAlt: Someone working at a desk, with red marker arrows drawing the eye in t
 type: article
 excerpt: A growing brand's marketing team spends most of its week on work that does not grow anything. Here is how to find it and cut it.
 verified: false
+faqs:
+  - Why is my marketing team busy but the brand not growing? | Because the work that fills a week and the work that grows a brand are rarely the same work, and the first expands to fill whatever space you give it. A two-week log usually shows most of the time going to work that does not compound.
+  - What should a small marketing team automate? | Jobs that are frequent, rule-based and where a mistake is immediately visible: pulling numbers into one place, watching stock, flagging new reviews, resizing assets. Not deciding what to say, choosing creators or setting prices.
+  - Should I automate a process before fixing it? | No. Batch it, then templatise it, then automate. Automation applied to a muddled process just runs the muddle faster and makes it harder to change.
+  - How do I know the audit worked? | The team can name something they stopped doing, and the growth pile is visibly bigger next time you run it. If nobody can name a thing they stopped, the audit became another meeting.
 takeaways:
   - Log two weeks of work and sort it into growth work, keeping-the-lights-on work, and work nobody needs.
   - Kill the third pile first. It costs nothing and usually clears real space.

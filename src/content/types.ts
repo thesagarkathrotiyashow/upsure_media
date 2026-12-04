@@ -1481,6 +1481,8 @@ export interface Post {
   related?: (number | Post)[] | null;
   /** Three or four lines answering the post's question, shown above the body. */
   takeaways?: string[] | null;
+  /** Follow-up questions, shown as an accordion and as FAQPage schema. */
+  faqs?: { question: string; answer: string }[] | null;
   /** What the post was written from, listed under it so a reader can check. */
   sources?: { title: string; url: string }[] | null;
   updatedAt?: string;
