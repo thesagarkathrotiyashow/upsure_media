@@ -104,7 +104,7 @@ briefs:
       easiest to buy. Show the split by what each stage is for.
 
   - slug: choosing-creators-that-sell
-    status: needs-art
+    status: done
     title: How to pick creators who sell, not creators who post
     reader: D2C marketing lead running their first influencer campaign
     monday: Score a creator shortlist on three things other than follower count
@@ -112,6 +112,8 @@ briefs:
     service: /services/influencer-marketing
     evidence: Platform-published engagement definitions only; no invented campaign numbers
     links: [/services/influencer-marketing, /services/social-media]
+    coverKey: cv-creators-that-sell
+    coverAlt: A phone held in one hand showing three creator profile cards, of the kind a brand shortlists on Instagram or YouTube, with a red marker tick beside the middle one
     cover: A phone cutout with a red marker tick beside one of three faces
     angle: >
       Follower count is the one number that does not predict sales. Say what
